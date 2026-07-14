@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Permite que el sitio se adapte a celulares y tabletas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- El título puede cambiar en cada página -->
+    <title>{% block titulo %}Flask + Bulma{% endblock %}</title>
+
+    <!-- Framework Bulma mediante CDN -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    >
+
+    <!-- Nuestro archivo CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- Barra de navegación -->
+    <nav class="navbar is-dark barra-navegacion" role="navigation">
+
+        <div class="container">
+
+            <!-- Nombre del sitio -->
+            <div class="navbar-brand">
+
+                <a class="navbar-item nombre-sitio" href="{{ url_for('inicio') }}">
+                    Flask + Bulma
+                </a>
+
+                <!-- Botón que aparece en pantallas pequeñas -->
+                <a
+                    role="button"
+                    class="navbar-burger"
+                    id="boton-menu"
+                    aria-label="menu"
+                    aria-expanded="false"
+                >
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+
+            </div>
+
+            <!-- Opciones del menú -->
+            <div class="navbar-menu" id="menu-principal">
+
+                <div class="navbar-end">
+
+                    <a class="navbar-item" href="{{ url_for('inicio') }}">
+                        Inicio
+                    </a>
+                                        
+                    <a class="navbar-item" href="{{ url_for('acerca') }}">
+                        Acerca de
+                    </a>
+
+                    <a class="navbar-item" href="{{ url_for('frameworks') }}">
+                         Frameworks
+                    </a>
+
+                    <a class="navbar-item" href="{{ url_for('contacto') }}">
+                        Contacto
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- Aquí aparece el contenido de cada página -->
+    <main>
+        {% block contenido %}
+        {% endblock %}
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer pie-pagina">
+
+        <div class="content has-text-centered">
+
+            <p>
+                <strong>Flask + Bulma</strong>
+                | Sitio realizado con Flask, Bulma y JavaScript.
+            </p>
+
+            <p>
+                Proyecto educativo.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Archivo JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

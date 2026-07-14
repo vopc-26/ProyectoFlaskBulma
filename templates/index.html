@@ -1,0 +1,144 @@
+<!-- Utilizamos la estructura de base.html -->
+{% extends "base.html" %}
+
+<!-- Título de la pestaña del navegador -->
+{% block titulo %}
+Inicio | Flask + Bulma
+{% endblock %}
+
+<!-- Contenido de esta página -->
+{% block contenido %}
+
+<!-- Sección principal -->
+<section class="hero is-small seccion-principal">
+
+    <div class="hero-body">
+
+        <div class="container has-text-centered">
+
+            <p class="title titulo-principal">
+                Bienvenido
+            </p>
+
+            <p class="subtitle subtitulo-principal">
+                Practica con framework de Flask + Bulma.
+            </p>
+
+            <a
+                class="button is-link is-medium boton-principal"
+                href="{{ url_for('contacto') }}"
+            >
+                Contacto
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Sección de características -->
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="title has-text-primary-75 has-text-centered">
+            ¿Qué encontrarás en este sitio?
+        </h2>
+
+        <p class="subtitle has-text-centered">
+            Un ejemplo sencillo de una aplicación web creada con Flask.
+        </p>
+
+        <div class="columns">
+
+            <!-- Primera tarjeta -->
+            <div class="column">
+
+                <div class="box tarjeta-inicio">    <!-- Diseño de caja y proriedades css -->
+
+                    <h3 class="title is-4">  <!-- Tamaño tipografia Bulma 1.5 -->
+                        Diseño agradable
+                    </h3>
+
+                    <p class="has-text-dark">
+                        Bulma permite utilizar botones, columnas, tarjetas
+                        y formularios con un diseño moderno.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Segunda tarjeta -->
+            <div class="column">
+
+                <div class="box tarjeta-inicio">
+
+                    <h3 class="title is-4">
+                        Fácil navegación
+                    </h3>
+
+                    <p class="has-text-dark">
+                        Flask permite conectar diferentes páginas mediante
+                        rutas fáciles de entender.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Tercera tarjeta -->
+            <div class="column">
+
+                <div class="box tarjeta-inicio">
+
+                    <h3 class="title is-4">
+                        Sitio responsive
+                    </h3>
+
+                    <p class="has-text-dark">
+                        El contenido se adapta automáticamente a computadoras,
+                        tabletas y teléfonos.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Botón con JavaScript -->
+<section class="section seccion-mensaje">
+
+    <div class="container has-text-centered">
+
+        <h2 class="title has-text-info">
+            Prueba JavaScript
+        </h2>
+
+        <p class="mb-4">
+            Presiona el botón para mostrar un mensaje.
+        </p>
+
+        <button
+            class="button is-warning"
+            id="boton-saludo"
+        >
+            Mostrar saludo
+        </button>
+
+        <p
+            class="mensaje-saludo mt-4"
+            id="mensaje-saludo"
+        ></p>
+
+    </div>
+
+</section>
+
+{% endblock %}

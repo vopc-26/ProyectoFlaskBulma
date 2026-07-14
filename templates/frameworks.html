@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+
+{% block titulo %}
+Frameworks | Flask + Bulma
+{% endblock %}
+
+
+{% block contenido %}
+
+<section class="section">
+
+    <div class="container">
+
+        <h1 class="title has-text-centered has-text-primary">
+            Frameworks utilizados
+        </h1>
+
+        <p class="subtitle has-text-centered has-text-black" >
+            Haz clic sobre una imagen para visitar su página oficial.
+        </p>
+
+        <div class="columns is-centered">
+
+            <!-- Flask -->
+            <div class="column is-4">
+
+                <div class="box caja-framework has-text-centered">
+
+                    <h2 class="title is-3">
+                        Flask
+                    </h2>
+
+                    <a
+                        href="https://flask.palletsprojects.com/"
+                        target="_blank"
+                    >
+
+                        <img
+                            class="imagen-framework"
+                            src="{{ url_for('static', filename='img/flask.png') }}"
+                            alt="Logotipo de Flask"
+                        >
+
+                    </a>
+
+                    <p>
+                        Flask es un framework de Python para crear
+                        aplicaciones web.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bulma -->
+            <div class="column is-4">
+
+                <div class="box caja-framework has-text-centered">
+
+                    <h2 class="title is-3">
+                        Bulma
+                    </h2>
+
+                    <a
+                        href="https://bulma.io/"
+                        target="_blank"
+                    >
+
+                        <img
+                            class="imagen-framework"
+                            src="{{ url_for('static', filename='img/bulma.png') }}"
+                            alt="Logotipo de Bulma"
+                        >
+
+                    </a>
+
+                    <p>
+                        Bulma es un framework CSS que facilita el diseño
+                        de una página web.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Video de YouTube -->
+<section class="section seccion-video">
+
+    <div class="container">
+
+        <h2 class="title has-text-centered has-text-primary">
+            Video relacionado
+        </h2>
+
+        <div class="columns is-centered">
+
+            <div class="column is-9">
+
+                <div class="video-contenedor">
+
+                    <iframe
+                        whith="560"
+                        height="315"
+                        src="https://www.youtube.com/embed/VqTRCSjR3Qo"
+                        title="Video relacionado con Flask"
+                        allowfullscreen
+                    ></iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

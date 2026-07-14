@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Contacto | Flask + Bulma
+{% endblock %}
+
+{% block contenido %}
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="columns is-centered">
+
+            <div class="column is-7">
+
+                <div class="box formulario-contacto">
+
+                    <h1 class="title has-text-centered">
+                        Contacto
+                    </h1>
+
+                    <p class="subtitle has-text-centered">
+                        Completa el formulario para enviarnos un mensaje.
+                    </p>
+
+                    <!-- Mensajes enviados desde Flask -->
+                    {% with mensajes = get_flashed_messages(with_categories=true) %}
+
+                        {% if mensajes %}
+
+                            {% for categoria, mensaje in mensajes %}
+
+                                <div class="notification is-{{ categoria }}">
+
+                                    <button class="delete"></button>
+
+                                    {{ mensaje }}
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                    <!-- Formulario -->
+                    <form
+                        method="POST"
+                        id="formulario-contacto"
+                    >
+
+                        <!-- Campo nombre -->
+                        <div class="field">
+
+                            <label class="label" for="nombre">
+                                Nombre
+                            </label>
+
+                            <div class="control">
+
+                                <input
+                                    class="input"
+                                    type="text"
+                                    id="nombre"
+                                    name="nombre"
+                                    placeholder="Escribe tu nombre"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- Campo correo -->
+                        <div class="field">
+
+                            <label class="label" for="correo">
+                                Correo electrónico
+                            </label>
+
+                            <div class="control">
+
+                                <input
+                                    class="input"
+                                    type="email"
+                                    id="correo"
+                                    name="correo"
+                                    placeholder="ejemplo@correo.com"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- Campo mensaje -->
+                        <div class="field">
+
+                            <label class="label" for="mensaje">
+                                Mensaje
+                            </label>
+
+                            <div class="control">
+
+                                <textarea
+                                    class="textarea"
+                                    id="mensaje"
+                                    name="mensaje"
+                                    placeholder="Escribe tu mensaje"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Mensaje de error de JavaScript -->
+                        <p
+                            class="has-text-danger mb-4"
+                            id="error-formulario"
+                        ></p>
+
+                        <!-- Botón de envío -->
+                        <div class="field">
+
+                            <div class="control">
+
+                                <button
+                                    class="button is-link is-fullwidth"
+                                    type="submit"
+                                >
+                                    Enviar mensaje
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

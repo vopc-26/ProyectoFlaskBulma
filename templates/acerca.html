@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Acerca de | Flask + Bulma
+{% endblock %}
+
+{% block contenido %}
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="columns is-vcentered">
+
+            <!-- Columna izquierda -->
+            <div class="column">
+
+                <h1 class="title has-text-primary-75">
+                    Acerca del Proyecto
+                </h1>
+
+                <p class="texto-acerca">
+                    Flask + Bulma es un pequeño sitio de ejemplo creado para
+                    practicar el desarrollo web con Flask, Bulma y JavaScript.
+                </p>
+
+                <p class="texto-acerca">
+                    Flask se utiliza para crear las rutas y conectar las
+                    páginas. Bulma ayuda a mejorar la apariencia del sitio
+                    mediante clases de diseño.
+                </p>
+
+                <p class="texto-acerca">
+                    JavaScript se utiliza para agregar pequeñas interacciones,
+                    como abrir el menú en dispositivos móviles y mostrar
+                    mensajes al usuario.
+                </p>
+
+            </div>
+
+            <!-- Columna derecha -->
+            <div class="column fondo-columna">
+
+                <div class="box caja-informacion">
+
+                     <div class="columns is-vcentered">
+
+            <!-- Imagen -->
+            <div class="column is-6 has-text-centered">
+
+                <img
+                    src="{{ url_for('static', filename='img/tecnologias.png') }}"
+                    alt="Flask"
+                    class="imagen-tecnologia"
+                >
+
+            </div>
+
+            <!-- Texto -->
+            <div class="column is-8">
+
+                <h2 class="title is-4">
+                    Tecnologías utilizadas
+                </h2>
+
+                <ul class="lista-tecnologias">
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>Bulma</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Sección de objetivos -->
+<section class="section fondo-gris">
+
+    <div class="container">
+
+        <h2 class="title has-text-centered">
+            Objetivos del proyecto
+        </h2>
+
+        <div class="columns">
+
+            <div class="column">
+
+                <div class="notification is-info is-dark">
+
+                    <h3 class="title is-5">
+                        Aprender Flask
+                    </h3>
+
+                    <p>
+                        Comprender cómo se crean rutas y cómo se muestran
+                        archivos HTML.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="column">
+
+                <div class="notification is-success">
+
+                    <h3 class="title is-5">
+                        Utilizar Bulma
+                    </h3>
+
+                    <p>
+                        Crear un diseño agradable sin escribir demasiado
+                        código CSS.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="column">
+
+                <div class="notification is-warning">
+
+                    <h3 class="title is-5">
+                        Agregar JavaScript
+                    </h3>
+
+                    <p>
+                        Incluir pequeñas funciones interactivas dentro
+                        del sitio web.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
